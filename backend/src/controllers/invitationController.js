@@ -1,6 +1,5 @@
 const Invitation = require('../models/Invitation');
 const User = require('../models/User');
-const Operation = require('../models/Operation');
 const { notifyUser } = require('../services/notificationService');
 
 exports.sendInvitation = async (req, res) => {
@@ -30,15 +29,6 @@ exports.sendInvitation = async (req, res) => {
     }
     const invitation = new Invitation({ sender: req.user._id, receiver: receiverId });
     await invitation.save();
-
-    await new Operation({
-      type: 'utilisateur_modifie',
-      entiteType: 'user',
-      entiteId: receiverId,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `${req.user.prenom} ${req.user.nom} a invité ${receiver.prenom} ${receiver.nom} dans son équipe`
-    }).save();
 
     await notifyUser(
       receiverId,
@@ -78,15 +68,6 @@ exports.acceptInvitation = async (req, res) => {
     invitation.statut = 'acceptee';
     invitation.respondedAt = new Date();
     await invitation.save();
-
-    await new Operation({
-      type: 'utilisateur_modifie',
-      entiteType: 'user',
-      entiteId: receiver._id,
-      userId: receiver._id,
-      userEmail: req.user.email,
-      details: `${req.user.prenom} ${req.user.nom} a accepté l'invitation`
-    }).save();
 
     const populated = await Invitation.findById(invitation._id)
       .populate('sender', 'nom prenom email role')

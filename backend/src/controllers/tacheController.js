@@ -1,5 +1,4 @@
 const Tache = require('../models/Tache');
-const Operation = require('../models/Operation');
 const Dossier = require('../models/Dossier');
 
 const buildTacheScopeForUser = (user) => {
@@ -114,15 +113,6 @@ exports.updateTache = async (req, res) => {
     }
     const tache = await Tache.findByIdAndUpdate(req.params.id, req.body, { new: true });
 
-    await new Operation({
-      type: 'tache_modifiee',
-      entiteType: 'tache',
-      entiteId: tache._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Tâche "${tache.titre}" modified`
-    }).save();
-
     res.json(tache);
   } catch (error) {
     res.status(500).json({ message: 'Error updating tache', error: error.message });
@@ -153,15 +143,6 @@ exports.terminerTache = async (req, res) => {
       { statut: 'terminee', dateFin: new Date(), chargeConsommee },
       { new: true }
     );
-
-    await new Operation({
-      type: 'tache_terminee',
-      entiteType: 'tache',
-      entiteId: tache._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Tâche "${tache.titre}" completed`
-    }).save();
 
     res.json(tache);
   } catch (error) {

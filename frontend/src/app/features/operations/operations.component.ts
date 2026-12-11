@@ -1,7 +1,21 @@
-import { Component, OnInit, signal, computed, inject } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OperationService, Operation } from '../../core/services/operation.service';
+import journalData from '../../core/data/journal-static.json';
+
+interface Operation {
+  _id: string;
+  type: string;
+  entiteType: string;
+  entiteId: string;
+  userId: { _id: string; nom: string; prenom: string; role?: string } | null;
+  userEmail?: string;
+  details?: string;
+  date: string;
+}
+
+const OPERATIONS_STATIC = journalData as unknown as Operation[];
+const PAGE_SIZE = 15;
 
 const TYPE_LABELS: Record<string, string> = {
   dossier_cree: 'Dossier créé',
@@ -265,8 +279,6 @@ const TYPE_GROUPS: { label: string; icon: string; types: string[] }[] = [
   `]
 })
 export class OperationsComponent implements OnInit {
-  private operationService = inject(OperationService);
-
   operations = signal<Operation[]>([]);
   loading = signal(true);
   currentPage = signal(1);
@@ -298,23 +310,26 @@ export class OperationsComponent implements OnInit {
   loadOperations() {
     this.loading.set(true);
     const selectedGroup = this.typeGroups.find(g => g.label === this.filterCategory());
-    const typeFilter = selectedGroup && selectedGroup.types.length > 0 ? selectedGroup.types.join(',') : undefined;
-    this.operationService.getOperations({
-      page: this.currentPage(),
-      limit: 15,
-      entiteType: this.filterEntite() || undefined,
-      type: typeFilter,
-      dateDebut: this.filterDateDebut() || undefined,
-      dateFin: this.filterDateFin() || undefined
-    }).subscribe({
-      next: (res) => {
-        this.operations.set(res.operations);
-        this.totalPages.set(res.pagination.pages);
-        this.totalOperations.set(res.pagination.total);
-        this.loading.set(false);
-      },
-      error: () => this.loading.set(false)
+    const allowedTypes = selectedGroup && selectedGroup.types.length > 0 ? selectedGroup.types : null;
+    const dateDebut = this.filterDateDebut() ? new Date(this.filterDateDebut()).getTime() : null;
+    const dateFin = this.filterDateFin() ? new Date(this.filterDateFin()).getTime() : null;
+
+    const filtered = OPERATIONS_STATIC.filter(op => {
+      if (allowedTypes && !allowedTypes.includes(op.type)) return false;
+      if (this.filterEntite() && op.entiteType !== this.filterEntite()) return false;
+      const time = new Date(op.date).getTime();
+      if (dateDebut !== null && time < dateDebut) return false;
+      if (dateFin !== null && time > dateFin) return false;
+      return true;
     });
+
+    this.totalOperations.set(filtered.length);
+    this.totalPages.set(Math.max(1, Math.ceil(filtered.length / PAGE_SIZE)));
+    if (this.currentPage() > this.totalPages()) this.currentPage.set(1);
+
+    const start = (this.currentPage() - 1) * PAGE_SIZE;
+    this.operations.set(filtered.slice(start, start + PAGE_SIZE));
+    this.loading.set(false);
   }
 
   applyFilters() {

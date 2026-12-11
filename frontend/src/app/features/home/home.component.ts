@@ -1,4 +1,4 @@
-import { Component, signal, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, signal, ViewChild, ElementRef, AfterViewInit, OnDestroy, NgZone } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
@@ -35,6 +35,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
         <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
           <div class="hidden md:flex items-center gap-6">
             <a href="#modules" class="text-sm text-slate-500 hover:text-lawyer-primary transition-colors font-medium">Services</a>
+            <a href="#demo" class="text-sm text-slate-500 hover:text-lawyer-primary transition-colors font-medium">Démo</a>
             <a href="#expertise" class="text-sm text-slate-500 hover:text-lawyer-primary transition-colors font-medium">Expertise</a>
           </div>
           <a routerLink="/login"
@@ -123,6 +124,83 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
       </div>
     </section>
 
+    <!-- Démonstration -->
+    <section id="demo" class="py-20 md:py-28 bg-lawyer-dark relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-lawyer-accent/10 blur-3xl"></div>
+        <div class="absolute -bottom-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-blue-500/10 blur-3xl"></div>
+      </div>
+      <div class="relative w-full px-6">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-10 md:mb-12">
+            <span class="inline-block text-xs tracking-[0.2em] uppercase font-semibold text-lawyer-accent mb-4 px-4 py-1.5 border border-lawyer-accent/20 rounded-full bg-lawyer-accent/5">Démonstration</span>
+            <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight">
+              Découvrez <span class="text-lawyer-accent">AvocatPro</span> en action
+            </h2>
+            <p class="text-white/50 text-sm md:text-base mt-3 max-w-2xl mx-auto">
+              Une immersion de quelques minutes dans la plateforme : dossiers, assistance IA, documents et collaboration — tout ce dont votre cabinet a besoin.
+            </p>
+          </div>
+
+          <div class="demo-frame rounded-2xl overflow-hidden ring-1 ring-white/10 bg-black"
+               [class.demo-visible]="demoVisible()">
+            <div class="relative aspect-video">
+              <video #demoVideo
+                     muted
+                     playsinline
+                     preload="none"
+                     poster="assets/videos/demo-poster.jpg"
+                     (click)="toggleDemoPlay()"
+                     (play)="demoPlaying.set(true)"
+                     (pause)="demoPlaying.set(false)"
+                     (ended)="onDemoEnded()"
+                     class="absolute inset-0 w-full h-full object-cover cursor-pointer">
+                <source src="assets/videos/demo-avocat-pro.mp4" type="video/mp4">
+                Votre navigateur ne prend pas en charge la vidéo.
+              </video>
+
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent"></div>
+
+              <div class="absolute z-20 top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-sm text-white/80 text-[11px] font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Lecture automatique au défilement
+              </div>
+
+              <button (click)="toggleDemoMute(); $event.stopPropagation()"
+                      class="absolute z-20 top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/70 transition-colors"
+                      [attr.aria-label]="demoMuted() ? 'Activer le son' : 'Couper le son'"
+                      [title]="demoMuted() ? 'Activer le son' : 'Couper le son'">
+                @if (demoMuted()) {
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>
+                } @else {
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>
+                }
+              </button>
+
+              @if (!demoPlaying()) {
+                <button (click)="toggleDemoPlay()"
+                        class="absolute inset-0 flex items-center justify-center group/play"
+                        [attr.aria-label]="demoEnded() ? 'Revoir la démonstration' : 'Lire la démonstration'">
+                  <span class="w-16 h-16 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white shadow-lg transition-all duration-300 group-hover/play:scale-110 group-hover/play:bg-white/25">
+                    @if (demoEnded()) {
+                      <svg class="w-6 h-6 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5V2.5L8 6l4 3.5V7a5 5 0 11-5 5H5a7 7 0 107-7z"/></svg>
+                    } @else {
+                      <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+                    }
+                  </span>
+                </button>
+              }
+
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+                <span class="text-white/70 text-xs tracking-wide">APERÇU · AVOCATPRO</span>
+                <span class="text-white/50 text-xs hidden sm:block">Cliquez pour {{ demoPlaying() ? 'mettre en pause' : 'lire' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Stats -->
     <section id="expertise" class="py-16 md:py-20 bg-white">
       <div class="w-full px-6">
@@ -181,6 +259,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
                 <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-3">Liens rapides</h4>
                 <ul class="space-y-2">
                   <li><a href="#modules" class="text-xs text-slate-400 hover:text-lawyer-accent transition-colors">Services</a></li>
+                  <li><a href="#demo" class="text-xs text-slate-400 hover:text-lawyer-accent transition-colors">Démonstration</a></li>
                   <li><a href="#expertise" class="text-xs text-slate-400 hover:text-lawyer-accent transition-colors">Expertise</a></li>
                   <li><a routerLink="/login" class="text-xs text-slate-400 hover:text-lawyer-accent transition-colors">Connexion</a></li>
                 </ul>
@@ -301,26 +380,136 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
       50% { transform: scale(1.03); }
       100% { transform: scale(1); }
     }
+
+    .demo-frame {
+      opacity: 0;
+      transform: translateY(18px);
+      box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.4s ease;
+    }
+
+    .demo-frame.demo-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .demo-frame.demo-visible:hover {
+      box-shadow: 0 30px 75px -20px rgba(198, 160, 82, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-frame { transition: none; transform: none; opacity: 1; }
+    }
   `]
 })
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent implements AfterViewInit, OnDestroy {
   year = new Date().getFullYear();
   navVisible = signal(true);
   features: Array<{ safeIcon: SafeHtml; title: string; desc: string; bg: string; color: string }> = [];
 
-  @ViewChild('heroVideo') videoRef!: ElementRef<HTMLVideoElement>;
+  demoVisible = signal(false);
+  demoPlaying = signal(false);
+  demoMuted = signal(true);
+  demoEnded = signal(false);
 
-  constructor(private sanitizer: DomSanitizer) {
+  @ViewChild('heroVideo') videoRef!: ElementRef<HTMLVideoElement>;
+  @ViewChild('demoVideo') demoVideoRef?: ElementRef<HTMLVideoElement>;
+  private demoObserver?: IntersectionObserver;
+
+  private visibilityHandler = () => {
+    if (document.hidden) {
+      const v = this.demoVideoRef?.nativeElement;
+      if (v) v.pause();
+      this.demoPlaying.set(false);
+    }
+  };
+
+  constructor(private sanitizer: DomSanitizer, private ngZone: NgZone) {
     this.initFeatures();
   }
 
   ngAfterViewInit(): void {
     const video = this.videoRef?.nativeElement;
     if (video) video.play().catch(() => {});
+    this.setupDemo();
+  }
+
+  ngOnDestroy(): void {
+    this.demoObserver?.disconnect();
+    document.removeEventListener('visibilitychange', this.visibilityHandler);
   }
 
   toggleNav(): void {
     this.navVisible.update(v => !v);
+  }
+
+  private setupDemo(): void {
+    const video = this.demoVideoRef?.nativeElement;
+    if (!video) return;
+
+    video.muted = true;
+    this.demoMuted.set(true);
+
+    if (typeof IntersectionObserver === 'undefined') {
+      this.demoVisible.set(true);
+      return;
+    }
+
+    const prefersReducedMotion = typeof window !== 'undefined' &&
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    this.demoObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          this.ngZone.run(() => this.demoVisible.set(true));
+          if (!prefersReducedMotion && !this.demoEnded()) {
+            this.tryPlay(video);
+          }
+        } else {
+          video.pause();
+        }
+      }
+    }, { threshold: [0, 0.5, 0.75] });
+
+    this.demoObserver.observe(video);
+    document.addEventListener('visibilitychange', this.visibilityHandler);
+  }
+
+  private tryPlay(video: HTMLVideoElement): void {
+    const p = video.play();
+    if (p && typeof p.then === 'function') {
+      p.catch(() => {
+        video.muted = true;
+        this.demoMuted.set(true);
+        video.play().catch(() => {});
+      });
+    }
+  }
+
+  toggleDemoPlay(): void {
+    const video = this.demoVideoRef?.nativeElement;
+    if (!video) return;
+    if (video.paused) {
+      this.demoEnded.set(false);
+      this.tryPlay(video);
+    } else {
+      video.pause();
+    }
+  }
+
+  toggleDemoMute(): void {
+    const video = this.demoVideoRef?.nativeElement;
+    if (!video) return;
+    video.muted = !video.muted;
+    this.demoMuted.set(video.muted);
+    if (!video.muted && video.paused && !this.demoEnded()) {
+      this.tryPlay(video);
+    }
+  }
+
+  onDemoEnded(): void {
+    this.demoPlaying.set(false);
+    this.demoEnded.set(true);
   }
 
   private initFeatures(): void {

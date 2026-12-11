@@ -24,6 +24,10 @@ const dossierSchema = new mongoose.Schema({
   dateCreation: { type: Date, default: Date.now },
   dateAudience: { type: Date },
   dateCloture: { type: Date },
+  resultat: {
+    type: String,
+    enum: ['gagne', 'perdu', 'transaction', 'autre']
+  },
   numeroRG: { type: String },
   numeroDecision: { type: String },
   juridiction: { type: String },

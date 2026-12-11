@@ -18,5 +18,12 @@ module.exports = {
     pass: process.env.EMAIL_PASS,
     from: process.env.EMAIL_FROM || 'AVOCAT-PRO <no-reply@avocat-pro.tn>',
     frontendUrl: process.env.FRONTEND_URL || 'http://localhost:4200'
+  },
+  ai: {
+    embeddingProvider: process.env.EMBEDDING_PROVIDER || 'ollama',
+    ollamaUrl: process.env.OLLAMA_URL || 'http://host.docker.internal:11434',
+    embeddingModel: process.env.EMBEDDING_MODEL || 'bge-m3',
+    embeddingDims: parseInt(process.env.EMBEDDING_DIMS) || 1024,
+    embeddingTimeoutMs: parseInt(process.env.EMBEDDING_TIMEOUT_MS) || 10000
   }
 };

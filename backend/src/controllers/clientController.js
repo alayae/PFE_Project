@@ -1,5 +1,4 @@
 const Client = require('../models/Client');
-const Operation = require('../models/Operation');
 const Dossier = require('../models/Dossier');
 
 const buildClientScopeForUser = async (user) => {
@@ -52,15 +51,6 @@ exports.createClient = async (req, res) => {
     const client = new Client({ ...req.body, createdBy: req.user._id });
     await client.save();
     console.log('[Client] Créé avec succès:', client._id);
-
-    await new Operation({
-      type: 'client_cree',
-      entiteType: 'client',
-      entiteId: client._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Client ${client.nom} created`
-    }).save();
 
     res.status(201).json(client);
   } catch (error) {
@@ -152,17 +142,6 @@ exports.updateClient = async (req, res) => {
 
     const oldClient = existing;
     const client = await Client.findByIdAndUpdate(req.params.id, req.body, { new: true });
-
-    await new Operation({
-      type: 'client_modifie',
-      entiteType: 'client',
-      entiteId: client._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      anciennesValeurs: oldClient.toObject(),
-      nouvellesValeurs: client.toObject(),
-      details: `Client ${client.nom} updated`
-    }).save();
 
     res.json(client);
   } catch (error) {

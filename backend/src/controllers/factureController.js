@@ -1,19 +1,9 @@
 const Facture = require('../models/Facture');
-const Operation = require('../models/Operation');
 
 exports.createFacture = async (req, res) => {
   try {
     const facture = new Facture({ ...req.body, createdBy: req.user._id });
     await facture.save();
-
-    await new Operation({
-      type: 'facture_cree',
-      entiteType: 'facture',
-      entiteId: facture._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Facture ${facture.numero} created`
-    }).save();
 
     res.status(201).json(facture);
   } catch (error) {
@@ -66,7 +56,6 @@ exports.getFactureById = async (req, res) => {
 
 exports.updateFacture = async (req, res) => {
   try {
-    const oldFacture = await Facture.findById(req.params.id);
     const facture = await Facture.findByIdAndUpdate(req.params.id, req.body, { new: true });
 
     facture.historique.push({
@@ -75,17 +64,6 @@ exports.updateFacture = async (req, res) => {
       details: 'Facture modifiée'
     });
     await facture.save();
-
-    await new Operation({
-      type: 'facture_modifiee',
-      entiteType: 'facture',
-      entiteId: facture._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      anciennesValeurs: oldFacture,
-      nouvellesValeurs: facture,
-      details: `Facture ${facture.numero} modified`
-    }).save();
 
     res.json(facture);
   } catch (error) {
@@ -108,15 +86,6 @@ exports.payerFacture = async (req, res) => {
 
     if (modeReglement) facture.modeReglement = modeReglement;
     await facture.save();
-
-    await new Operation({
-      type: 'facture_payee',
-      entiteType: 'facture',
-      entiteId: facture._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Facture ${facture.numero} - Payment: ${montantPaye} DT`
-    }).save();
 
     res.json(facture);
   } catch (error) {

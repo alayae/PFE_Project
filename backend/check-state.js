@@ -7,7 +7,6 @@ const Tache = require('./src/models/Tache');
 const Facture = require('./src/models/Facture');
 const Document = require('./src/models/Document');
 const Calendrier = require('./src/models/Calendrier');
-const Operation = require('./src/models/Operation');
 const Parametrage = require('./src/models/Parametrage');
 const UserModel = require('./src/models/User');
 
@@ -23,7 +22,6 @@ const UserModel = require('./src/models/User');
       factures: await Facture.countDocuments(),
       documents: await Document.countDocuments(),
       calendrier: await Calendrier.countDocuments(),
-      operations: await Operation.countDocuments(),
       parametrage: await Parametrage.countDocuments(),
     };
     console.log(JSON.stringify(counts, null, 2));

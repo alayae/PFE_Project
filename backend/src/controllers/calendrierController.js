@@ -1,5 +1,4 @@
 const Calendrier = require('../models/Calendrier');
-const Operation = require('../models/Operation');
 const Dossier = require('../models/Dossier');
 
 const buildCalendrierScopeForUser = async (user) => {
@@ -149,15 +148,6 @@ exports.updateEvent = async (req, res) => {
     }
 
     const event = await Calendrier.findByIdAndUpdate(req.params.id, req.body, { new: true });
-
-    await new Operation({
-      type: 'calendrier_modifie',
-      entiteType: 'calendrier',
-      entiteId: event._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Event "${event.titre}" modified`
-    }).save();
 
     res.json(event);
   } catch (error) {

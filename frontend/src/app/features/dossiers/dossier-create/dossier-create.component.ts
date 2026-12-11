@@ -6,6 +6,7 @@ import { DossierService } from '../../../core/services/dossier.service';
 import { DocumentService } from '../../../core/services/document.service';
 import { ClientService, Client } from '../../../core/services/client.service';
 import { IaService, AIPrediction, FeedbackData, TypeSuggestion } from '../../../core/services/ia.service';
+import { RagService, RagPredictResponse } from '../../../core/services/rag.service';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { UserService, User } from '../../../core/services/user.service';
@@ -30,6 +31,7 @@ interface ClientSearchResult {
 })
 export class DossierCreateComponent implements OnInit, OnDestroy {
   private dossierService = inject(DossierService);
+  private ragService = inject(RagService);
   private documentService = inject(DocumentService);
   private clientService = inject(ClientService);
   private iaService = inject(IaService);
@@ -64,6 +66,12 @@ export class DossierCreateComponent implements OnInit, OnDestroy {
   iaLoading = signal(false);
   iaError = signal<string | null>(null);
   predictionId = signal<string>('');
+
+  // RAG Prediction
+  showRagPanel = signal<boolean>(false);
+  ragLoading = signal<boolean>(false);
+  ragError = signal<string | null>(null);
+  ragResult = signal<RagPredictResponse['data'] | null>(null);
 
   typeSuggestions = signal<TypeSuggestion[]>([]);
   typeSuggestionsLoading = signal(false);
@@ -221,6 +229,35 @@ export class DossierCreateComponent implements OnInit, OnDestroy {
       this.dossier.typeAffaire &&
       validTypes.includes(this.dossier.typeAffaire)
     );
+  }
+
+  predictWithRag() {
+    this.ragError.set(null);
+    this.ragResult.set(null);
+    const titre = (this.dossier.titre || '').toString().trim();
+    const description = (this.dossier.description || '').toString().trim();
+    const typeAffaire = (this.dossier.typeAffaire || '').toString().trim();
+    if (!titre || !description) {
+      this.ragError.set('Veuillez renseigner au moins le titre et la description pour obtenir une prediction RAG.');
+      this.showRagPanel.set(true);
+      return;
+    }
+    this.ragLoading.set(true);
+    this.showRagPanel.set(true);
+    this.ragService.predict({ titre, description, typeAffaire: typeAffaire || undefined, priorite: this.dossier.priorite }).subscribe({
+      next: (res) => {
+        this.ragLoading.set(false);
+        if (res && res.success && res.data) {
+          this.ragResult.set(res.data);
+        } else {
+          this.ragError.set('Aucune prediction disponible.');
+        }
+      },
+      error: (err) => {
+        this.ragLoading.set(false);
+        this.ragError.set((err && err.error && err.error.message) ? err.error.message : 'Erreur lors de la prediction RAG.');
+      }
+    });
   }
 
   onSubmit() {

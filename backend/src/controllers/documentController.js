@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 const Document = require('../models/Document');
 const Tache = require('../models/Tache');
-const Operation = require('../models/Operation');
 const Dossier = require('../models/Dossier');
 const fs = require('fs');
 const path = require('path');
@@ -126,15 +125,6 @@ exports.uploadDocument = async (req, res) => {
     await document.save();
     console.log('[Document] Document saved:', document._id);
 
-    await new Operation({
-      type: 'document_uploade',
-      entiteType: 'document',
-      entiteId: document._id,
-      userId: req.user._id,
-      userEmail: req.user.email || '',
-      details: `Document ${document.nom} uploaded`
-    }).save();
-
     console.log('[Document] Upload successful');
     res.status(201).json(document);
   } catch (error) {
@@ -252,15 +242,6 @@ exports.deleteDocument = async (req, res) => {
     }
 
     await Document.findByIdAndDelete(req.params.id);
-
-    await new Operation({
-      type: 'document_supprime',
-      entiteType: 'document',
-      entiteId: req.params.id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Document deleted`
-    }).save();
 
     res.json({ message: 'Document deleted successfully' });
   } catch (error) {

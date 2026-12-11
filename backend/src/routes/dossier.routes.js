@@ -92,6 +92,27 @@ router.get('/stats', auth, dossierController.getStats);
 
 /**
  * @swagger
+ * /api/dossiers/historique:
+ *   get:
+ *     summary: Get closed/archived dossiers with tasks and documents
+ *     tags: [Dossiers]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema: { type: integer }
+ *       - in: query
+ *         name: limit
+ *         schema: { type: integer }
+ *     responses:
+ *       200:
+ *         description: Archived dossiers history
+ */
+router.get('/historique', auth, checkPermission('read'), dossierController.getHistorique);
+
+/**
+ * @swagger
  * /api/dossiers/{id}:
  *   get:
  *     summary: Get dossier by ID

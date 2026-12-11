@@ -1,8 +1,9 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HistoriqueService, HistoriqueDossier } from '../../core/services/historique.service';
 import { DocumentService } from '../../core/services/document.service';
+import { DossierService } from '../../core/services/dossier.service';
+import { HistoriqueDossierItem } from '../../core/models/dossier.model';
 
 @Component({
   selector: 'app-historique',
@@ -21,6 +22,12 @@ import { DocumentService } from '../../core/services/document.service';
         <div class="card p-8 text-center">
           <span class="material-icons text-4xl text-slate-300 animate-spin block mb-2">refresh</span>
           <p class="text-slate-500">Chargement...</p>
+        </div>
+      } @else if (error()) {
+        <div class="card p-12 text-center">
+          <span class="material-icons text-6xl text-red-300 block mb-4">error_outline</span>
+          <h3 class="text-lg font-semibold text-slate-600 mb-2">Erreur de chargement</h3>
+          <p class="text-slate-500 text-sm">{{ error() }}</p>
         </div>
       } @else if (items().length === 0) {
         <div class="card p-12 text-center">
@@ -174,27 +181,28 @@ import { DocumentService } from '../../core/services/document.service';
   `]
 })
 export class HistoriqueComponent implements OnInit {
-  items = signal<HistoriqueDossier[]>([]);
+  items = signal<HistoriqueDossierItem[]>([]);
   loading = signal(true);
+  error = signal<string | null>(null);
   currentPage = signal(1);
   totalPages = signal(1);
+  total = signal(0);
   limit = 10;
   expandedItems = signal<Set<string>>(new Set());
 
-  isExpanded(id: any): boolean {
-    return this.expandedItems().has(typeof id === 'object' ? id.toString() : id);
+  isExpanded(id: string): boolean {
+    return this.expandedItems().has(id);
   }
 
-  toggleItem(id: any) {
-    const key = typeof id === 'object' ? id.toString() : id;
+  toggleItem(id: string) {
     const set = new Set(this.expandedItems());
-    if (set.has(key)) set.delete(key); else set.add(key);
+    if (set.has(id)) set.delete(id); else set.add(id);
     this.expandedItems.set(set);
   }
 
   constructor(
-    private historiqueService: HistoriqueService,
-    private documentService: DocumentService
+    private documentService: DocumentService,
+    private dossierService: DossierService
   ) {}
 
   ngOnInit() {
@@ -203,13 +211,19 @@ export class HistoriqueComponent implements OnInit {
 
   loadHistorique() {
     this.loading.set(true);
-    this.historiqueService.getHistorique({ page: this.currentPage(), limit: this.limit }).subscribe({
+    this.error.set(null);
+    this.dossierService.getHistorique({ page: this.currentPage(), limit: this.limit }).subscribe({
       next: (res) => {
-        this.items.set(res.historique);
-        this.totalPages.set(res.pagination.pages);
+        this.items.set(res.items || []);
+        this.total.set(res.pagination?.total || 0);
+        this.totalPages.set(Math.max(1, res.pagination?.pages || 1));
         this.loading.set(false);
       },
-      error: () => this.loading.set(false)
+      error: () => {
+        this.items.set([]);
+        this.error.set('Impossible de charger l\'historique des dossiers.');
+        this.loading.set(false);
+      }
     });
   }
 

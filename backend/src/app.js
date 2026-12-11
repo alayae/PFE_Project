@@ -13,10 +13,9 @@ const tacheRoutes = require('./routes/tache.routes');
 const calendrierRoutes = require('./routes/calendrier.routes');
 const userRoutes = require('./routes/user.routes');
 const factureRoutes = require('./routes/facture.routes');
-const operationRoutes = require('./routes/operation.routes');
 const parametrageRoutes = require('./routes/parametrage.routes');
 const iaRoutes = require('./routes/ia.routes');
-const historiqueRoutes = require('./routes/historique.routes');
+const ragRoutes = require('./rag/routes/rag.routes');
 const messageRoutes = require('./routes/message.routes');
 const notificationRoutes = require('./routes/notification.routes');
 const invitationRoutes = require('./routes/invitation.routes');
@@ -61,7 +60,7 @@ const swaggerOptions = {
     },
     security: [{ bearerAuth: [] }]
   },
-  apis: ['./src/routes/*.js']
+  apis: ['./src/routes/*.js', './src/rag/routes/*.js']
 };
 
 const swaggerSpec = swaggerJsdoc(swaggerOptions);
@@ -106,10 +105,9 @@ app.use('/api/taches', tacheRoutes);
 app.use('/api/calendrier', calendrierRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/factures', factureRoutes);
-app.use('/api/operations', operationRoutes);
 app.use('/api/parametrage', parametrageRoutes);
 app.use('/api/ia', iaRoutes);
-app.use('/api/historique', historiqueRoutes);
+app.use('/api/rag', ragRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/invitations', invitationRoutes);

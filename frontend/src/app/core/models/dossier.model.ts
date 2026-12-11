@@ -79,3 +79,55 @@ export interface DossierStats {
   byType: Array<{ _id: string; count: number }>;
   byMonth: Array<{ _id: string; count: number }>;
 }
+
+export interface HistoriqueDocumentItem {
+  _id?: string;
+  nom: string;
+  mimeType?: string;
+  chemin?: string;
+  taille?: number;
+}
+
+export interface HistoriqueTacheItem {
+  _id: string;
+  titre: string;
+  description?: string;
+  assigneeA?: { _id: string; nom: string; prenom: string };
+  statut: string;
+  priorite?: number;
+  feedback?: string;
+  dateEcheance?: Date;
+  documents: HistoriqueDocumentItem[];
+}
+
+export interface HistoriqueDossierItem {
+  _id: string;
+  dossier: {
+    _id: string;
+    numero: string;
+    titre: string;
+    description?: string;
+    clientId?: { _id: string; nom: string; prenom?: string };
+    typeAffaire: string;
+    priorite?: number;
+    assigneA?: { _id: string; nom: string; prenom?: string };
+    dateCreation?: Date;
+    dateCloture?: Date;
+    resultat?: string;
+  };
+  taches: HistoriqueTacheItem[];
+  documents?: HistoriqueDocumentItem[];
+  cloturePar?: { _id: string; nom: string; prenom: string } | null;
+  createdBy?: { _id: string; nom: string; prenom: string };
+  createdAt?: Date;
+}
+
+export interface HistoriqueResponse {
+  items: HistoriqueDossierItem[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    pages: number;
+  };
+}

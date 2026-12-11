@@ -1,0 +1,1096 @@
+[
+  {
+    "_id": "6a6e5e578316a48e9521607c",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a6e5e568316a48e95216077",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Utilisateur aissaala52@gmail.com créé (rôle: avocat)",
+    "date": "2026-08-01T21:00:07.975Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a69e57feb0badda3d2cfe2f",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Statut de mohamed.aissa@esprit.tn changé à actif",
+    "date": "2026-07-29T11:35:27.201Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a69e57ceb0badda3d2cfe29",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Statut de mohamed.aissa@esprit.tn changé à indisponible",
+    "date": "2026-07-29T11:35:24.093Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5fdfb9ba2d2b890dee7b39",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a581616ae9133fda1116f67",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Mehdi Trabelsi assigné à Sarra Ben Ali",
+    "date": "2026-07-21T21:08:09.564Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5576e2a2ee659c12a49251",
+    "type": "tache_modifiee",
+    "entiteType": "tache",
+    "entiteId": "6a5551e8e768c8d8bcc93cec",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Tâche \"Se déplacer chez le client\" modified",
+    "date": "2026-07-13T23:38:10.313Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5576e1a2ee659c12a49245",
+    "type": "tache_modifiee",
+    "entiteType": "tache",
+    "entiteId": "6a5551e8e768c8d8bcc93cec",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Tâche \"Se déplacer chez le client\" modified",
+    "date": "2026-07-13T23:38:09.241Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a556c08a2ee659c12a490e0",
+    "type": "dossier_cloture",
+    "entiteType": "dossier",
+    "entiteId": "6a5551e6e768c8d8bcc93cb5",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Dossier \"DOS-2026-00016\" clôturé avec 1 tâche(s)",
+    "date": "2026-07-13T22:51:52.628Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a541a239cb9b9889dd022c4",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a53e7ef1dad2801f7b77b91",
+    "userId": {
+      "_id": "6a53e7ef1dad2801f7b77b91",
+      "nom": "doe",
+      "prenom": "john",
+      "role": "collaborateur"
+    },
+    "userEmail": "john.doe@gmail.com",
+    "details": "john doe a accepté l'invitation",
+    "date": "2026-07-12T22:50:11.787Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5419ac9cb9b9889dd02291",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a53e7ef1dad2801f7b77b91",
+    "userId": {
+      "_id": "6a4c3426b589118cff964707",
+      "nom": "diaz",
+      "prenom": "luis",
+      "role": "avocat"
+    },
+    "userEmail": "luis.diaz@avocat.tn",
+    "details": "luis diaz a invité john doe dans son équipe",
+    "date": "2026-07-12T22:48:12.331Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5419749cb9b9889dd0226c",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a5419739cb9b9889dd02267",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Utilisateur harry.neils@gmail.com créé (rôle: collaborateur)",
+    "date": "2026-07-12T22:47:16.230Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a53e7ef1dad2801f7b77b96",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a53e7ef1dad2801f7b77b91",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Utilisateur john.doe@gmail.com créé (rôle: collaborateur)",
+    "date": "2026-07-12T19:15:59.990Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a53e5781dad2801f7b77ace",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c318e8dcbacc1ea6bbe14",
+    "userId": {
+      "_id": "6a4c318e8dcbacc1ea6bbe14",
+      "nom": "aissa",
+      "prenom": "hiba",
+      "role": "collaborateur"
+    },
+    "userEmail": "hiba.aissa@esprit.tn",
+    "details": "hiba aissa a accepté l'invitation",
+    "date": "2026-07-12T19:05:28.370Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a53e3be1dad2801f7b77a22",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c318e8dcbacc1ea6bbe14",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "basma aissa a invité hiba aissa dans son équipe",
+    "date": "2026-07-12T18:58:06.995Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a53e02148e1e330c70f0b48",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a53e02048e1e330c70f0b43",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Utilisateur wael.waer@esprit.tn créé (rôle: collaborateur)",
+    "date": "2026-07-12T18:42:41.646Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a53df7148e1e330c70f0ade",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c318e8dcbacc1ea6bbe14",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "hiba aissa retiré de l'équipe",
+    "date": "2026-07-12T18:39:45.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a52a0fccce2590c9796b069",
+    "type": "tache_modifiee",
+    "entiteType": "tache",
+    "entiteId": "6a4e89dddfb0ad00943ccd95",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Tâche \"PPLPLPLP\" modified",
+    "date": "2026-07-11T20:01:00.553Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a52975ecce2590c9796aef8",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Statut de mohamed.aissa@esprit.tn changé à actif",
+    "date": "2026-07-11T19:19:58.674Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a52975dcce2590c9796aef3",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Statut de mohamed.aissa@esprit.tn changé à indisponible",
+    "date": "2026-07-11T19:19:57.143Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a52975ccce2590c9796aeee",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Statut de mohamed.aissa@esprit.tn changé à actif",
+    "date": "2026-07-11T19:19:56.101Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a52975acce2590c9796aee9",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Statut de mohamed.aissa@esprit.tn changé à conge",
+    "date": "2026-07-11T19:19:54.685Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a529757cce2590c9796aee4",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Statut de mohamed.aissa@esprit.tn changé à actif",
+    "date": "2026-07-11T19:19:51.029Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a52950ef85ea599e76e9963",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c335ea9c9f405e7f48dd8",
+      "nom": "aissa",
+      "prenom": "mohamed",
+      "role": "collaborateur"
+    },
+    "userEmail": "mohamed.aissa@esprit.tn",
+    "details": "Statut de mohamed.aissa@esprit.tn changé à conge",
+    "date": "2026-07-11T19:10:06.688Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a515c34e7ef570805845538",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a515c34e7ef570805845536",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document Capture dâÃ©cran 2025-09-30 222112.png uploaded",
+    "date": "2026-07-10T20:55:16.301Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5039648ade6e461d851f3b",
+    "type": "client_cree",
+    "entiteType": "client",
+    "entiteId": "6a5039648ade6e461d851f39",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Client mike created",
+    "date": "2026-07-10T00:14:28.032Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e8a3bdfb0ad00943cce58",
+    "type": "dossier_cloture",
+    "entiteType": "dossier",
+    "entiteId": "6a0cb45986485c9590cb399b",
+    "userId": {
+      "_id": "6a4c3426b589118cff964707",
+      "nom": "diaz",
+      "prenom": "luis",
+      "role": "avocat"
+    },
+    "userEmail": "luis.diaz@avocat.tn",
+    "details": "Dossier \"DOS-2026-00062\" clôturé avec 2 tâche(s)",
+    "date": "2026-07-08T17:34:51.340Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e8a12dfb0ad00943ccddb",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4e8a12dfb0ad00943ccdd9",
+    "userId": {
+      "_id": "6a4c3498b589118cff96472e",
+      "nom": "aissa",
+      "prenom": "amine",
+      "role": "collaborateur"
+    },
+    "userEmail": "amine.aissa@avocat.tn",
+    "details": "Document images (10).png uploaded",
+    "date": "2026-07-08T17:34:10.894Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e8a02dfb0ad00943ccdb0",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4e8a02dfb0ad00943ccdae",
+    "userId": {
+      "_id": "6a4c3498b589118cff96472e",
+      "nom": "aissa",
+      "prenom": "amine",
+      "role": "collaborateur"
+    },
+    "userEmail": "amine.aissa@avocat.tn",
+    "details": "Document images (9).png uploaded",
+    "date": "2026-07-08T17:33:54.828Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e8943dfb0ad00943ccd0d",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4e8943dfb0ad00943ccd0b",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV  (1).pdf (5).pdf uploaded",
+    "date": "2026-07-08T17:30:43.798Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e8856dfb0ad00943ccbd5",
+    "type": "dossier_cloture",
+    "entiteType": "dossier",
+    "entiteId": "6a4a8943241b335564297214",
+    "userId": {
+      "_id": "6a4c3426b589118cff964707",
+      "nom": "diaz",
+      "prenom": "luis",
+      "role": "avocat"
+    },
+    "userEmail": "luis.diaz@avocat.tn",
+    "details": "Dossier \"DOS-2026-00073\" clôturé avec 2 tâche(s)",
+    "date": "2026-07-08T17:26:46.766Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e880bdfb0ad00943ccb5b",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4e880bdfb0ad00943ccb59",
+    "userId": {
+      "_id": "6a4c3498b589118cff96472e",
+      "nom": "aissa",
+      "prenom": "amine",
+      "role": "collaborateur"
+    },
+    "userEmail": "amine.aissa@avocat.tn",
+    "details": "Document Capture dâÃ©cran 2026-07-02 203555.png uploaded",
+    "date": "2026-07-08T17:25:31.409Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e87e2dfb0ad00943ccb30",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4e87e2dfb0ad00943ccb2e",
+    "userId": {
+      "_id": "6a4c3498b589118cff96472e",
+      "nom": "aissa",
+      "prenom": "amine",
+      "role": "collaborateur"
+    },
+    "userEmail": "amine.aissa@avocat.tn",
+    "details": "Document PROJET_AVOCAT_PRO_CADRAGE (2).pdf uploaded",
+    "date": "2026-07-08T17:24:50.017Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e84a6e72bf1f76cae00ba",
+    "type": "dossier_cloture",
+    "entiteType": "dossier",
+    "entiteId": "6a309d471c16ed2c0f555372",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Dossier \"DOS-2026-00072\" clôturé avec 3 tâche(s)",
+    "date": "2026-07-08T17:11:02.756Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e846de72bf1f76cae005c",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4e846de72bf1f76cae005a",
+    "userId": {
+      "_id": "6a4c318e8dcbacc1ea6bbe14",
+      "nom": "aissa",
+      "prenom": "hiba",
+      "role": "collaborateur"
+    },
+    "userEmail": "hiba.aissa@esprit.tn",
+    "details": "Document Candidature pour une alternance (1).pdf uploaded",
+    "date": "2026-07-08T17:10:05.025Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e5a79dbd0408f5c2a065a",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4e5a79dbd0408f5c2a0658",
+    "userId": {
+      "_id": "6a4c335ea9c9f405e7f48dd8",
+      "nom": "aissa",
+      "prenom": "mohamed",
+      "role": "collaborateur"
+    },
+    "userEmail": "mohamed.aissa@esprit.tn",
+    "details": "Document Resume-Ala Aissa (1).pdf uploaded",
+    "date": "2026-07-08T14:11:05.247Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e4287150da42054c4b98c",
+    "type": "tache_modifiee",
+    "entiteType": "tache",
+    "entiteId": "6a4e427f150da42054c4b96e",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Tâche \"analyse de ce dossier\" modified",
+    "date": "2026-07-08T12:28:55.876Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e4287150da42054c4b982",
+    "type": "tache_modifiee",
+    "entiteType": "tache",
+    "entiteId": "6a4e427f150da42054c4b96e",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Tâche \"analyse de ce dossier\" modified",
+    "date": "2026-07-08T12:28:55.085Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e4286150da42054c4b978",
+    "type": "tache_modifiee",
+    "entiteType": "tache",
+    "entiteId": "6a4e427f150da42054c4b96e",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Tâche \"analyse de ce dossier\" modified",
+    "date": "2026-07-08T12:28:54.101Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e41fc150da42054c4b8e4",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4e41fc150da42054c4b8e2",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV-Poste ingÃ©nieur DevOps (2).pdf uploaded",
+    "date": "2026-07-08T12:26:36.185Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e417e150da42054c4b8da",
+    "type": "document_supprime",
+    "entiteType": "document",
+    "entiteId": "6a0cef092903e8a591e111d0",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document deleted",
+    "date": "2026-07-08T12:24:30.401Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4ce90f150da42054c4b60c",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4ce90f150da42054c4b60a",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV-Poste ingÃ©nieur DevOps (2).pdf uploaded",
+    "date": "2026-07-07T11:54:55.286Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4c4c3f150da42054c4b462",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4c4c3f150da42054c4b460",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV  (1).pdf uploaded",
+    "date": "2026-07-07T00:45:51.644Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4c4c2d150da42054c4b458",
+    "type": "document_supprime",
+    "entiteType": "document",
+    "entiteId": "6a0b84353b311790d1dfa4a0",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document deleted",
+    "date": "2026-07-07T00:45:33.971Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4c3499b589118cff964733",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4c3498b589118cff96472e",
+    "userId": {
+      "_id": "6a4c3426b589118cff964707",
+      "nom": "diaz",
+      "prenom": "luis",
+      "role": "avocat"
+    },
+    "userEmail": "luis.diaz@avocat.tn",
+    "details": "Utilisateur amine.aissa@avocat.tn créé (rôle: collaborateur)",
+    "date": "2026-07-06T23:04:57.546Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4c3427b589118cff96470c",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4c3426b589118cff964707",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Utilisateur luis.diaz@avocat.tn créé (rôle: avocat)",
+    "date": "2026-07-06T23:03:03.793Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4c335fa9c9f405e7f48ddd",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4c335ea9c9f405e7f48dd8",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Utilisateur mohamed.aissa@esprit.tn créé (rôle: collaborateur)",
+    "date": "2026-07-06T22:59:43.913Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4c33055ec87fd2185c5e80",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4c33045ec87fd2185c5e7b",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Utilisateur youssef.aissa@esprit.tn créé (rôle: collaborateur)",
+    "date": "2026-07-06T22:58:13.835Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4c318f8dcbacc1ea6bbe19",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4c318e8dcbacc1ea6bbe14",
+    "userId": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma",
+      "role": "avocat"
+    },
+    "userEmail": "basma.aissa@esprit.tn",
+    "details": "Utilisateur hiba.aissa@esprit.tn créé (rôle: collaborateur)",
+    "date": "2026-07-06T22:51:59.432Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4c31348dcbacc1ea6bbde6",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4c31338dcbacc1ea6bbde1",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Utilisateur basma.aissa@esprit.tn créé (rôle: avocat)",
+    "date": "2026-07-06T22:50:28.168Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4b8ed98dcbacc1ea6bb82d",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4a8e63241b33556429747b",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "User basma.aissa@gmail.com updated",
+    "date": "2026-07-06T11:17:45.723Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4b8ed88dcbacc1ea6bb829",
+    "type": "utilisateur_modifie",
+    "entiteType": "user",
+    "entiteId": "6a4a8e63241b33556429747b",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "User basma.aissa@gmail.com updated",
+    "date": "2026-07-06T11:17:44.992Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4b88268dcbacc1ea6bb7ce",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4b88258dcbacc1ea6bb7c9",
+    "userId": null,
+    "userEmail": "basma.aissa@gmail.com",
+    "details": "Utilisateur hiba.aissa@avocat.tn créé (rôle: collaborateur)",
+    "date": "2026-07-06T10:49:10.257Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4b87ab999bcb395b4a037d",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4b87aa999bcb395b4a0378",
+    "userId": null,
+    "userEmail": "basma.aissa@gmail.com",
+    "details": "Utilisateur hiba.aissa@gmail.com créé (rôle: collaborateur)",
+    "date": "2026-07-06T10:47:07.054Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4ab506999bcb395b4a01a7",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a4ab506999bcb395b4a01a5",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document Candidature pour une alternance.pdf uploaded",
+    "date": "2026-07-05T19:48:22.308Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4a8e64241b335564297480",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4a8e63241b33556429747b",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Utilisateur basma.aissa@gmail.com créé (rôle: avocat)",
+    "date": "2026-07-05T17:03:32.738Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4985fc241b335564297150",
+    "type": "utilisateur_cree",
+    "entiteType": "user",
+    "entiteId": "6a4985fb241b33556429714b",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Utilisateur aissaala12@gmail.com créé (rôle: avocat)",
+    "date": "2026-07-04T22:15:24.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a0d12e155cf5356317c2d66",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a0d12e155cf5356317c2d64",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document Bilan PÃÂ©riodique Milieu Stage (1) (1).pdf uploaded",
+    "date": "2026-05-20T01:48:17.370Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a0cef1b2903e8a591e111e6",
+    "type": "document_supprime",
+    "entiteType": "document",
+    "entiteId": "6a0b87ae3b311790d1dfa778",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document deleted",
+    "date": "2026-05-19T23:15:39.990Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a0cef092903e8a591e111d2",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a0cef092903e8a591e111d0",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV .pdf uploaded",
+    "date": "2026-05-19T23:15:21.099Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a0b87ae3b311790d1dfa77a",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a0b87ae3b311790d1dfa778",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV .pdf (1).pdf uploaded",
+    "date": "2026-05-18T21:42:06.430Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a0b84353b311790d1dfa4a2",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a0b84353b311790d1dfa4a0",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV-Stage_fin_d'etudes.pdf uploaded",
+    "date": "2026-05-18T21:27:17.576Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a0b5b88e6b5e01983fd0e8e",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a0b5b88e6b5e01983fd0e8c",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document Bilan PÃ©riodique Milieu Stage (1).pdf uploaded",
+    "date": "2026-05-18T18:33:44.115Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a0b59ebe6b5e01983fd0d23",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a0b59ebe6b5e01983fd0d21",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document Bilan PÃ©riodique Milieu Stage (1).pdf uploaded",
+    "date": "2026-05-18T18:26:51.256Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a091e05336c0bf0aea5d0ae",
+    "type": "client_cree",
+    "entiteType": "client",
+    "entiteId": "6a091e05336c0bf0aea5d0ac",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Client Talan created",
+    "date": "2026-05-17T01:46:45.665Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a091da9336c0bf0aea5d089",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a091da9336c0bf0aea5d087",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV-Stage_fin_d'etudes.pdf (7).pdf uploaded",
+    "date": "2026-05-17T01:45:13.066Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a091af8336c0bf0aea5cf2e",
+    "type": "document_supprime",
+    "entiteType": "document",
+    "entiteId": "6a091aa4336c0bf0aea5cec9",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document deleted",
+    "date": "2026-05-17T01:33:44.122Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a091aa4336c0bf0aea5cecb",
+    "type": "document_uploade",
+    "entiteType": "document",
+    "entiteId": "6a091aa4336c0bf0aea5cec9",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Document CV-Stage_fin_d'etudes.pdf.pdf uploaded",
+    "date": "2026-05-17T01:32:20.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a08eef0336c0bf0aea5cce1",
+    "type": "client_cree",
+    "entiteType": "client",
+    "entiteId": "6a08eef0336c0bf0aea5ccdf",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Client EY created",
+    "date": "2026-05-16T22:25:52.271Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a08ecac336c0bf0aea5ccc9",
+    "type": "client_cree",
+    "entiteType": "client",
+    "entiteId": "6a08ecac336c0bf0aea5ccc7",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Client Aissa created",
+    "date": "2026-05-16T22:16:12.895Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a036f4412def493761ce10d",
+    "type": "client_cree",
+    "entiteType": "client",
+    "entiteId": "6a036f4412def493761ce10b",
+    "userId": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi",
+      "role": "admin"
+    },
+    "userEmail": "avocat@avocat-pro.tn",
+    "details": "Client lionel created",
+    "date": "2026-05-12T18:19:48.556Z",
+    "__v": 0
+  }
+]

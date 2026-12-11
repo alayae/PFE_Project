@@ -1,0 +1,284 @@
+[
+  {
+    "dossier": {
+      "_id": "6a5551e6e768c8d8bcc93cb5",
+      "numero": "DOS-2026-00016",
+      "titre": "Action en reconnaissance de paternité",
+      "clientId": {
+        "_id": "6a5551e6e768c8d8bcc93c91",
+        "nom": "Expertise Finance & Audit"
+      },
+      "typeAffaire": "famille",
+      "priorite": 4,
+      "description": "Action en recherche de paternité intentée par la mère au nom de son enfant mineur de 4 ans. Le père présumé conteste sa paternité et refuse tout contact depuis la naissance. Expertise ADN ordonnée par le juge. En attendant les résultats, demande de pension alimentaire provisoire de 400 DT/mois. La mère justifie de ses démarches par la production d'échanges de SMS et photos.",
+      "assigneA": {
+        "_id": "6a4c31338dcbacc1ea6bbde1",
+        "nom": "aissa",
+        "prenom": "basma"
+      },
+      "dateCreation": "2024-07-18T11:01:05.383Z",
+      "dateCloture": "2026-07-13T22:51:52.616Z"
+    },
+    "_id": "6a556c08a2ee659c12a490dc",
+    "taches": [
+      {
+        "_id": "6a5551e8e768c8d8bcc93d02",
+        "titre": "Planifier la réunion de stratégie",
+        "description": "Tolero temperantia nostrum angulus cetera spiculum territo claro cavus utpote veritas claudeo deripio amitto earum consequuntur denique torrens.",
+        "assigneeA": {
+          "_id": "6a4c318e8dcbacc1ea6bbe14",
+          "nom": "aissa",
+          "prenom": "hiba"
+        },
+        "statut": "annulee",
+        "priorite": 2,
+        "dateEcheance": "2026-07-11T17:13:14.053Z",
+        "documents": []
+      }
+    ],
+    "cloturePar": {
+      "_id": "69ffbd44dcbccf04769cb2d2",
+      "nom": "Boussayene",
+      "prenom": "Mehdi"
+    },
+    "createdBy": "69ffbd44dcbccf04769cb2d2",
+    "createdAt": "2026-07-13T22:51:52.618Z",
+    "__v": 0
+  },
+  {
+    "dossier": {
+      "_id": "6a0cb45986485c9590cb399b",
+      "numero": "DOS-2026-00062",
+      "titre": "Vol",
+      "clientId": null,
+      "typeAffaire": "administratif",
+      "priorite": 4,
+      "description": "Dossier relatif à un conflit du travail.",
+      "assigneA": {
+        "_id": "6a4c3426b589118cff964707",
+        "nom": "diaz",
+        "prenom": "luis"
+      },
+      "dateCreation": "2024-08-20T11:06:37.106Z",
+      "dateCloture": "2026-07-08T17:34:51.315Z"
+    },
+    "_id": "6a4e8a3bdfb0ad00943cce54",
+    "taches": [
+      {
+        "_id": "6a4e89bddfb0ad00943ccd8b",
+        "titre": "ppppp",
+        "description": "vvvvvvvvvjjjjjjjjjjkkkkkkk",
+        "assigneeA": {
+          "_id": "6a4c3498b589118cff96472e",
+          "nom": "aissa",
+          "prenom": "amine"
+        },
+        "statut": "terminee",
+        "priorite": 1,
+        "feedback": "vvvvvvvvjjjjjjj",
+        "dateEcheance": "2026-07-30T00:00:00.000Z",
+        "documents": [
+          {
+            "_id": "6a4e8a02dfb0ad00943ccdae",
+            "nom": "images (9).png",
+            "mimeType": "image/png",
+            "chemin": "uploads\\1783532034794-images (9).png",
+            "taille": 8880
+          }
+        ]
+      },
+      {
+        "_id": "6a4e89dddfb0ad00943ccd95",
+        "titre": "PPLPLPLP",
+        "description": "GRERFZDSQ",
+        "assigneeA": {
+          "_id": "6a4c3498b589118cff96472e",
+          "nom": "aissa",
+          "prenom": "amine"
+        },
+        "statut": "terminee",
+        "priorite": 3,
+        "feedback": "bbbbbbbbbbbbhhhhhhhhhhhiiiiii",
+        "documents": [
+          {
+            "_id": "6a4e8a12dfb0ad00943ccdd9",
+            "nom": "images (10).png",
+            "mimeType": "image/png",
+            "chemin": "uploads\\1783532050871-images (10).png",
+            "taille": 7915
+          }
+        ]
+      }
+    ],
+    "cloturePar": {
+      "_id": "6a4c3426b589118cff964707",
+      "nom": "diaz",
+      "prenom": "luis"
+    },
+    "createdBy": "6a4c3426b589118cff964707",
+    "createdAt": "2026-07-08T17:34:51.319Z",
+    "__v": 0
+  },
+  {
+    "dossier": {
+      "_id": "6a4a8943241b335564297214",
+      "numero": "DOS-2026-00073",
+      "titre": "bbbbb",
+      "clientId": null,
+      "typeAffaire": "penal",
+      "priorite": 1,
+      "description": "",
+      "assigneA": {
+        "_id": "6a4c3426b589118cff964707",
+        "nom": "diaz",
+        "prenom": "luis"
+      },
+      "dateCreation": "2026-07-05T16:41:39.807Z",
+      "dateCloture": "2026-07-08T17:26:46.723Z"
+    },
+    "_id": "6a4e8856dfb0ad00943ccbd1",
+    "taches": [
+      {
+        "_id": "6a4e8772dfb0ad00943ccafe",
+        "titre": " Rédaction de la requête en divorce avec demande de garde",
+        "description": "Cette tâche consiste à rédiger l'acte introductif d’instance qui sera déposé auprès du tribunal compétent. Elle doit contenir l’ensemble des demandes du client et les arguments juridiques fondant la demande de garde exclusive.",
+        "assigneeA": {
+          "_id": "6a4c3498b589118cff96472e",
+          "nom": "aissa",
+          "prenom": "amine"
+        },
+        "statut": "terminee",
+        "priorite": 2,
+        "feedback": "bbbbbbbbbb",
+        "dateEcheance": "2026-07-30T00:00:00.000Z",
+        "documents": [
+          {
+            "_id": "6a4e880bdfb0ad00943ccb59",
+            "nom": "Capture dâÃ©cran 2026-07-02 203555.png",
+            "mimeType": "image/png",
+            "chemin": "uploads\\1783531531368-Capture dâÃ©cran 2026-07-02 203555.png",
+            "taille": 35621
+          }
+        ]
+      },
+      {
+        "_id": "6a4e87a9dfb0ad00943ccb0a",
+        "titre": "Suivi de l’enquête sociale ordonnée par le tribunal",
+        "description": "Cette tâche est déclenchée par le tribunal qui, dans le cadre d’un contentieux sur la garde, ordonne une enquête sociale afin d’évaluer l’environnement familial et l’intérêt supérieur de l’enfant.\nCette enquête est confiée à un assistant social ou à un psychologue agréé. L’avocat doit suivre son déroulement et produire ses observations.",
+        "assigneeA": {
+          "_id": "6a4c3498b589118cff96472e",
+          "nom": "aissa",
+          "prenom": "amine"
+        },
+        "statut": "terminee",
+        "priorite": 4,
+        "feedback": "cette tache est realise avec succes",
+        "dateEcheance": "2026-07-29T00:00:00.000Z",
+        "documents": [
+          {
+            "_id": "6a4e87e2dfb0ad00943ccb2e",
+            "nom": "PROJET_AVOCAT_PRO_CADRAGE (2).pdf",
+            "mimeType": "application/pdf",
+            "chemin": "uploads\\1783531489967-PROJET_AVOCAT_PRO_CADRAGE (2).pdf",
+            "taille": 263818
+          }
+        ]
+      }
+    ],
+    "cloturePar": {
+      "_id": "6a4c3426b589118cff964707",
+      "nom": "diaz",
+      "prenom": "luis"
+    },
+    "createdBy": "6a4c3426b589118cff964707",
+    "createdAt": "2026-07-08T17:26:46.733Z",
+    "__v": 0
+  },
+  {
+    "dossier": {
+      "_id": "6a309d471c16ed2c0f555372",
+      "numero": "DOS-2026-00072",
+      "titre": "Divorce et garde d'enfants",
+      "clientId": null,
+      "typeAffaire": "famille",
+      "priorite": 2,
+      "description": "Demande en divorce pour faute avec procédure de garde partagée des deux enfants mineurs. Le demandeur allègue des comportements incompatibles avec la vie conjugale. La partie défenderesse conteste et demande une pension alimentaire. Litige portant sur la liquidation du régime matrimonial et le partage des biens communs.",
+      "assigneA": {
+        "_id": "6a4c31338dcbacc1ea6bbde1",
+        "nom": "aissa",
+        "prenom": "basma"
+      },
+      "dateCreation": "2026-06-16T00:48:07.833Z",
+      "dateCloture": "2026-07-08T17:11:02.715Z"
+    },
+    "_id": "6a4e84a6e72bf1f76cae00b6",
+    "taches": [
+      {
+        "_id": "6a4e42b3150da42054c4b99f",
+        "titre": "analyse du dossier",
+        "description": "analyser brievement le dossier et donner les feedback",
+        "assigneeA": {
+          "_id": "6a4c335ea9c9f405e7f48dd8",
+          "nom": "aissa",
+          "prenom": "mohamed"
+        },
+        "statut": "terminee",
+        "priorite": 3,
+        "feedback": "ceci est le pdf associe a ce dossier",
+        "dateEcheance": "2026-07-11T00:00:00.000Z",
+        "documents": [
+          {
+            "nom": "Resume-Ala Aissa (1).pdf",
+            "mimeType": "application/pdf",
+            "chemin": "uploads\\1783519865196-Resume-Ala Aissa (1).pdf",
+            "taille": 68348
+          }
+        ]
+      },
+      {
+        "_id": "6a4e59fcdbd0408f5c2a0605",
+        "titre": "vvvvvvvvv",
+        "description": "hrbjbsddcn",
+        "assigneeA": {
+          "_id": "6a4c318e8dcbacc1ea6bbe14",
+          "nom": "aissa",
+          "prenom": "hiba"
+        },
+        "statut": "terminee",
+        "priorite": 3,
+        "dateEcheance": "2026-07-16T00:00:00.000Z",
+        "documents": []
+      },
+      {
+        "_id": "6a4e8439e72bf1f76cae002e",
+        "titre": "creation d'un dossier juridique",
+        "description": "Cette tâche consiste à saisir et structurer l'ensemble des informations préliminaires relatives au dossier juridique dans la plateforme AVOCAT-PRO. Elle constitue l'étape fondatrice du suivi de l'affaire et conditionne la qualité de la traçabilité ultérieure",
+        "assigneeA": {
+          "_id": "6a4c318e8dcbacc1ea6bbe14",
+          "nom": "aissa",
+          "prenom": "hiba"
+        },
+        "statut": "terminee",
+        "priorite": 1,
+        "feedback": "cette tache a ete realisé bien avec succes",
+        "dateEcheance": "2026-07-18T00:00:00.000Z",
+        "documents": [
+          {
+            "nom": "Candidature pour une alternance (1).pdf",
+            "mimeType": "application/pdf",
+            "chemin": "uploads\\1783530604971-Candidature pour une alternance (1).pdf",
+            "taille": 41228
+          }
+        ]
+      }
+    ],
+    "cloturePar": {
+      "_id": "6a4c31338dcbacc1ea6bbde1",
+      "nom": "aissa",
+      "prenom": "basma"
+    },
+    "createdBy": "6a4c31338dcbacc1ea6bbde1",
+    "createdAt": "2026-07-08T17:11:02.725Z",
+    "__v": 0
+  }
+]

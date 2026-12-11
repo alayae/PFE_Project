@@ -1,8 +1,8 @@
 const Dossier = require('../models/Dossier');
 const Tache = require('../models/Tache');
 const Document = require('../models/Document');
-const HistoriqueDossier = require('../models/HistoriqueDossier');
-const Operation = require('../models/Operation');
+const { indexIfClosed } = require('../rag/services/autoIndex');
+const { removeEmbedding } = require('../rag/services/ingestionService');
 
 /**
  * Construit la condition MongoDB qui limite un dossier à un user donné.
@@ -59,6 +59,8 @@ exports.createDossier = async (req, res) => {
     dossier.addToHistory('dossier_cree', req.user._id, 'Dossier créé', null, dossier.toObject());
     await dossier.save();
 
+    indexIfClosed(dossier);
+
     res.status(201).json(dossier);
   } catch (error) {
     res.status(500).json({ message: 'Error creating dossier', error: error.message });
@@ -113,6 +115,105 @@ exports.getDossiers = async (req, res) => {
   }
 };
 
+exports.getHistorique = async (req, res) => {
+  try {
+    const pageNum = parseInt(req.query.page) || 1;
+    const limitNum = parseInt(req.query.limit) || 10;
+    const skip = (pageNum - 1) * limitNum;
+
+    const scope = buildDossierScopeForUser(req.user);
+    const query = { statut: { $in: ['cloture', 'archive'] } };
+    if (Object.keys(scope).length > 0) {
+      Object.assign(query, scope);
+    }
+
+    const total = await Dossier.countDocuments(query);
+    const dossiers = await Dossier.find(query)
+      .populate('clientId', 'nom prenom')
+      .populate('assigneA', 'nom prenom')
+      .populate('createdBy', 'nom prenom')
+      .populate('historique.userId', 'nom prenom')
+      .sort({ dateCloture: -1 })
+      .skip(skip)
+      .limit(limitNum)
+      .lean();
+
+    const dossierIds = dossiers.map((d) => d._id);
+
+    const taches = await Tache.find({ dossierId: { $in: dossierIds } })
+      .populate('assigneeA', 'nom prenom')
+      .lean();
+    const documents = await Document.find({ dossierId: { $in: dossierIds } }).lean();
+
+    const docsByTache = new Map();
+    const docsByDossier = new Map();
+    for (const doc of documents) {
+      if (doc.tacheId) {
+        const key = String(doc.tacheId);
+        if (!docsByTache.has(key)) docsByTache.set(key, []);
+        docsByTache.get(key).push(doc);
+      }
+      const dKey = String(doc.dossierId);
+      if (!docsByDossier.has(dKey)) docsByDossier.set(dKey, []);
+      docsByDossier.get(dKey).push(doc);
+    }
+
+    const tachesByDossier = new Map();
+    for (const t of taches) {
+      const key = String(t.dossierId);
+      if (!tachesByDossier.has(key)) tachesByDossier.set(key, []);
+      tachesByDossier.get(key).push({
+        _id: t._id,
+        titre: t.titre,
+        description: t.description,
+        assigneeA: t.assigneeA,
+        statut: t.statut,
+        priorite: t.priorite,
+        feedback: t.feedback,
+        dateEcheance: t.dateEcheance,
+        documents: docsByTache.get(String(t._id)) || []
+      });
+    }
+
+    const items = dossiers.map((d) => {
+      const clotureEntry = (d.historique || []).find((h) => h.action === 'dossier_cloture');
+      return {
+        _id: d._id,
+        dossier: {
+          _id: d._id,
+          numero: d.numero,
+          titre: d.titre,
+          description: d.description,
+          clientId: d.clientId,
+          typeAffaire: d.typeAffaire,
+          priorite: d.priorite,
+          assigneA: d.assigneA,
+          dateCreation: d.dateCreation,
+          dateCloture: d.dateCloture,
+          resultat: d.resultat
+        },
+        taches: tachesByDossier.get(String(d._id)) || [],
+        documents: docsByDossier.get(String(d._id)) || [],
+        cloturePar: clotureEntry ? clotureEntry.userId : null,
+        createdBy: d.createdBy,
+        createdAt: d.createdAt
+      };
+    });
+
+    res.json({
+      items,
+      pagination: {
+        page: pageNum,
+        limit: limitNum,
+        total,
+        pages: Math.ceil(total / limitNum)
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching historique', error: error.message });
+  }
+};
+
 exports.getDossierById = async (req, res) => {
   try {
     const dossier = await Dossier.findById(req.params.id)
@@ -160,6 +261,10 @@ exports.updateDossier = async (req, res) => {
     );
     await dossier.save();
 
+    if (dossier && dossier.statut === 'cloture') {
+      indexIfClosed(dossier);
+    }
+
     res.json(dossier);
   } catch (error) {
     res.status(500).json({ message: 'Error updating dossier', error: error.message });
@@ -176,6 +281,7 @@ exports.deleteDossier = async (req, res) => {
       return res.status(403).json({ message: 'Accès refusé : dossier hors de votre périmètre.' });
     }
     await Dossier.findByIdAndDelete(req.params.id);
+    removeEmbedding(req.params.id);
     res.json({ message: 'Dossier deleted successfully' });
   } catch (error) {
     res.status(500).json({ message: 'Error deleting dossier', error: error.message });
@@ -219,58 +325,18 @@ exports.cloturerDossier = async (req, res) => {
       return res.status(400).json({ message: 'Ce dossier est déjà clôturé.' });
     }
 
-    const taches = await Tache.find({ dossierId: dossier._id }).lean();
-    const tachesWithDocs = await Promise.all(taches.map(async (tache) => {
-      const docs = await Document.find({ tacheId: tache._id })
-        .select('_id nom mimeType chemin taille')
-        .lean();
-      return {
-        _id: tache._id,
-        titre: tache.titre,
-        description: tache.description,
-        assigneeA: tache.assigneeA,
-        statut: tache.statut,
-        priorite: tache.priorite,
-        feedback: tache.feedback,
-        dateEcheance: tache.dateEcheance,
-        documents: docs
-      };
-    }));
-
-    const historique = new HistoriqueDossier({
-      dossier: {
-        _id: dossier._id,
-        numero: dossier.numero,
-        titre: dossier.titre,
-        clientId: dossier.clientId,
-        typeAffaire: dossier.typeAffaire,
-        priorite: dossier.priorite,
-        description: dossier.description,
-        assigneA: dossier.assigneA,
-        dateCreation: dossier.dateCreation,
-        dateCloture: new Date()
-      },
-      taches: tachesWithDocs,
-      cloturePar: req.user._id,
-      createdBy: req.user._id
-    });
-    await historique.save();
-
     dossier.statut = 'cloture';
     dossier.dateCloture = new Date();
-    dossier.addToHistory('dossier_cloture', req.user._id, 'Dossier clôturé et archivé dans l\'historique', null, null);
+    const resultat = (req.body && req.body.resultat) || null;
+    if (resultat && ['gagne', 'perdu', 'transaction', 'autre'].includes(resultat)) {
+      dossier.resultat = resultat;
+    }
+    dossier.addToHistory('dossier_cloture', req.user._id, 'Dossier clôturé', null, resultat ? { resultat } : null);
     await dossier.save();
 
-    await new Operation({
-      type: 'dossier_cloture',
-      entiteType: 'dossier',
-      entiteId: dossier._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Dossier "${dossier.numero}" clôturé avec ${taches.length} tâche(s)`
-    }).save();
+    indexIfClosed(dossier);
 
-    res.json({ message: 'Dossier clôturé avec succès', historiqueId: historique._id });
+    res.json({ message: 'Dossier clôturé avec succès' });
   } catch (error) {
     res.status(500).json({ message: 'Error closing dossier', error: error.message });
   }

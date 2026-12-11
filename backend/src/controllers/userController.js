@@ -1,6 +1,5 @@
 const User = require('../models/User');
 const Collaborateur = require('../models/Collaborateur');
-const Operation = require('../models/Operation');
 
 const defaultPermissions = {
   admin: ['read', 'write', 'delete', 'manage_users', 'manage_dossiers', 'manage_clients', 'view_stats'],
@@ -71,15 +70,6 @@ exports.createUser = async (req, res) => {
       });
       await collaborateur.save();
     }
-
-    await new Operation({
-      type: 'utilisateur_cree',
-      entiteType: 'user',
-      entiteId: user._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Utilisateur ${user.email} créé (rôle: ${userRole})`
-    }).save();
 
     const userResponse = user.toObject();
     delete userResponse.password;
@@ -180,15 +170,6 @@ exports.updateUser = async (req, res) => {
 
     if (!user) return res.status(404).json({ message: 'User not found' });
 
-    await new Operation({
-      type: 'utilisateur_modifie',
-      entiteType: 'user',
-      entiteId: user._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `User ${user.email} updated`
-    }).save();
-
     res.json(user);
   } catch (error) {
     res.status(500).json({ message: 'Error updating user', error: error.message });
@@ -234,15 +215,6 @@ exports.setUserStatut = async (req, res) => {
     ).select('-password');
 
     if (!user) return res.status(404).json({ message: 'User not found' });
-
-    await new Operation({
-      type: 'utilisateur_modifie',
-      entiteType: 'user',
-      entiteId: user._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `Statut de ${user.email} changé à ${statut}`
-    }).save();
 
     res.json(user);
   } catch (error) {
@@ -344,14 +316,6 @@ exports.removeOwner = async (req, res) => {
     }
     target.ownerId = null;
     await target.save();
-    await new Operation({
-      type: 'utilisateur_modifie',
-      entiteType: 'user',
-      entiteId: target._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `${target.prenom} ${target.nom} retiré de l'équipe`
-    }).save();
     const updated = await User.findById(target._id).select('-password').populate('ownerId', 'nom prenom email role');
     res.json(updated);
   } catch (error) {
@@ -375,14 +339,6 @@ exports.assignOwner = async (req, res) => {
     }
     target.ownerId = ownerId;
     await target.save();
-    await new Operation({
-      type: 'utilisateur_modifie',
-      entiteType: 'user',
-      entiteId: target._id,
-      userId: req.user._id,
-      userEmail: req.user.email,
-      details: `${target.prenom} ${target.nom} assigné à ${supervisor.prenom} ${supervisor.nom}`
-    }).save();
     const updated = await User.findById(target._id).select('-password').populate('ownerId', 'nom prenom email role');
     res.json(updated);
   } catch (error) {

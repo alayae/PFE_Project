@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Dossier, DossierResponse, DossierStats } from '../models/dossier.model';
+import { Dossier, DossierResponse, DossierStats, HistoriqueResponse } from '../models/dossier.model';
 import { AuthService } from './auth.service';
 import { environment } from '../../../environments/environment';
 
@@ -60,6 +60,18 @@ export class DossierService {
 
   getStats(): Observable<DossierStats> {
     return this.http.get<DossierStats>(`${this.apiUrl}/stats`, { headers: this.getHeaders() });
+  }
+
+  getHistorique(params?: { page?: number; limit?: number }): Observable<HistoriqueResponse> {
+    let httpParams = new HttpParams();
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          httpParams = httpParams.set(key, value.toString());
+        }
+      });
+    }
+    return this.http.get<HistoriqueResponse>(`${this.apiUrl}/historique`, { headers: this.getHeaders(), params: httpParams });
   }
 
   addCommentaire(id: string, commentaire: string): Observable<Dossier> {

@@ -15,9 +15,9 @@ import { interval, Subscription } from 'rxjs';
   template: `
     <header class="h-14 md:h-16 bg-lawyer-dark border-b border-lawyer-primary/30 flex items-center justify-between px-3 md:px-6 shadow-card">
       <div class="flex items-center gap-2 md:gap-4 flex-1 max-w-xl">
-        <button (click)="layoutService.toggleSidebar()"
-                class="p-2 text-slate-400 hover:text-white hover:bg-lawyer-primary/40 rounded-xl transition-all border border-transparent hover:border-slate-600/30"
-                title="Afficher/Masquer le menu">
+        <button disabled
+                class="p-2 text-slate-500 opacity-50 cursor-not-allowed rounded-xl transition-all border border-transparent"
+                title="Menu verrouillé">
           <span class="material-icons text-lg">menu</span>
         </button>
         <div class="relative w-full hidden md:block">
